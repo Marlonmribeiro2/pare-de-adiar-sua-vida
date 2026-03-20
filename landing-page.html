@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pare de Adiar Sua Vida — Marlon Ribeiro</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #08081A;
+    --bg2:      #0F0F26;
+    --laranja:  #E8783A;
+    --laranja2: #F5A623;
+    --branco:   #EEEEF8;
+    --cinza:    #9090B8;
+    --card-bg:  #12122A;
+    --borda:    #22224A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--branco);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE OVERLAY ─────────────────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: .4;
+  }
+
+  /* ── NAV ───────────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(8,8,26,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borda);
+    transition: padding .3s;
+  }
+  .nav-logo {
+    font-size: 13px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--laranja);
+  }
+  .nav-cta {
+    background: var(--laranja); color: #fff;
+    padding: 10px 24px; border-radius: 4px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover { background: var(--laranja2); transform: translateY(-1px); }
+
+  /* ── HERO ──────────────────────────────────────────────────────── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 140px 80px 100px;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  /* glow de fundo */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 10%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,120,58,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--laranja);
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp .6s .1s forwards;
+  }
+  .hero-label::before {
+    content: '';
+    display: block; width: 32px; height: 2px;
+    background: var(--laranja);
+  }
+
+  .hero-title {
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+    opacity: 0; animation: fadeUp .6s .2s forwards;
+  }
+  .hero-title span { color: var(--laranja); }
+
+  .hero-subtitle-text {
+    font-size: 14px; font-weight: 300; line-height: 1.7;
+    color: var(--cinza); margin: 24px 0 40px;
+    max-width: 480px;
+    opacity: 0; animation: fadeUp .6s .4s forwards;
+  }
+
+  .hero-author {
+    font-size: 12px; letter-spacing: 2px; color: var(--cinza);
+    text-transform: uppercase; margin-bottom: 40px;
+    opacity: 0; animation: fadeUp .6s .35s forwards;
+  }
+  .hero-author strong { color: var(--branco); }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .6s .5s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--laranja), var(--laranja2));
+    color: #fff; padding: 18px 36px; border-radius: 6px;
+    font-size: 14px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    box-shadow: 0 8px 32px rgba(232,120,58,.35);
+    transition: transform .2s, box-shadow .2s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.1), transparent);
+    opacity: 0; transition: opacity .2s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(232,120,58,.45); }
+  .btn-primary:hover::after { opacity: 1; }
+
+  .btn-arrow { font-size: 18px; transition: transform .2s; }
+  .btn-primary:hover .btn-arrow { transform: translateX(4px); }
+
+  /* ── BOOK MOCKUP ──────────────────────────────────────────────── */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; animation: fadeIn .8s .3s forwards;
+  }
+
+  .book-wrap {
+    position: relative;
+    transform-style: preserve-3d;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .book {
+    width: 240px; height: 340px;
+    background: linear-gradient(160deg, #1A1A3A 0%, #0B0B1A 100%);
+    border-radius: 4px 12px 12px 4px;
+    box-shadow:
+      -6px 0 0 #0a0a18,
+      -10px 4px 20px rgba(0,0,0,.6),
+      0 20px 60px rgba(0,0,0,.5),
+      0 0 80px rgba(232,120,58,.15);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    padding: 32px 28px;
+  }
+
+  /* linha laranja no topo */
+  .book::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--laranja), var(--laranja2));
+  }
+  /* lombo */
+  .book::after {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0; width: 6px;
+    background: linear-gradient(180deg, #0a0a18, #1a1a3a, #0a0a18);
+  }
+
+  /* círculo decorativo */
+  .book-circle {
+    position: absolute; top: 28px; right: 28px;
+    width: 50px; height: 50px;
+    border: 2px solid rgba(232,120,58,.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .book-circle::after {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--laranja); border-radius: 50%;
+  }
+
+  .book-label {
+    font-size: 8px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--laranja);
+    margin-bottom: 12px;
+  }
+  .book-title-line {
+    font-size: 13px; font-weight: 900; line-height: 1.2;
+    letter-spacing: -.3px;
+  }
+  .book-title-line.orange { color: var(--laranja); font-size: 22px; }
+
+  .book-divider {
+    width: 100%; height: 1.5px;
+    background: linear-gradient(90deg, var(--laranja), transparent);
+    margin: 16px 0 12px;
+  }
+
+  .book-sub {
+    font-size: 7px; color: rgba(238,238,248,.5);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  .book-author-tag {
+    margin-top: auto;
+    font-size: 8px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(238,238,248,.4);
+  }
+
+  /* partículas ao redor do livro */
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: var(--laranja);
+    border-radius: 50%;
+    animation: orbit linear infinite;
+    opacity: .6;
+  }
+  .particle:nth-child(1) { top: -20px; left: 50%; animation-duration: 8s; }
+  .particle:nth-child(2) { bottom: -20px; right: 20%; animation-duration: 6s; animation-delay: -2s; }
+  .particle:nth-child(3) { top: 40%; right: -30px; animation-duration: 10s; animation-delay: -4s; }
+
+  /* glow direito */
+  .hero-glow {
+    position: absolute; z-index: -1;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,120,58,.12), transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+
+  /* ── NÚMEROS ────────────────────────────────────────────────────── */
+  .stats {
+    position: relative; z-index: 1;
+    background: var(--card-bg);
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+    padding: 48px 80px;
+    display: flex; justify-content: center; gap: 80px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-size: 40px; font-weight: 900; color: var(--laranja);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 2px; color: var(--cinza);
+    text-transform: uppercase; margin-top: 6px;
+  }
+
+  /* ── SEÇÕES ─────────────────────────────────────────────────────── */
+  section {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 100px 48px;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--laranja);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 24px; height: 2px; background: var(--laranja);
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900; line-height: 1.1;
+    letter-spacing: -1px; margin-bottom: 20px;
+  }
+  .section-title span { color: var(--laranja); }
+
+  .section-desc {
+    font-size: 15px; font-weight: 300; color: var(--cinza);
+    line-height: 1.8; max-width: 560px; margin-bottom: 56px;
+  }
+
+  /* ── DOR ─────────────────────────────────────────────────────────── */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .pain-card {
+    background: var(--card-bg);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color .3s, transform .3s;
+    position: relative; overflow: hidden;
+  }
+  .pain-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--laranja), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .pain-card:hover { border-color: rgba(232,120,58,.4); transform: translateY(-4px); }
+  .pain-card:hover::before { transform: scaleX(1); }
+  .pain-icon { font-size: 28px; margin-bottom: 16px; }
+  .pain-text {
+    font-size: 14px; font-weight: 400; line-height: 1.7; color: var(--cinza);
+  }
+  .pain-text strong { color: var(--branco); }
+
+  /* ── O QUE VOCÊ VAI APRENDER ─────────────────────────────────── */
+  .aprenda-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+  }
+  .aprenda-section > section { max-width: 1100px; }
+
+  .aprenda-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .aprenda-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    transition: border-color .3s;
+  }
+  .aprenda-item:hover { border-color: rgba(232,120,58,.3); }
+  .aprenda-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: rgba(232,120,58,.15);
+    border: 1px solid rgba(232,120,58,.3);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: var(--laranja);
+  }
+  .aprenda-text { font-size: 14px; line-height: 1.6; color: var(--cinza); }
+  .aprenda-text strong { color: var(--branco); display: block; margin-bottom: 4px; }
+
+  /* ── CAPITULOS ───────────────────────────────────────────────────── */
+  .cap-list {
+    display: flex; flex-direction: column; gap: 2px;
+    border: 1px solid var(--borda); border-radius: 12px; overflow: hidden;
+  }
+  .cap-item {
+    display: flex; align-items: center; gap: 20px;
+    padding: 20px 28px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--borda);
+    transition: background .2s;
+  }
+  .cap-item:last-child { border-bottom: none; }
+  .cap-item:hover { background: rgba(232,120,58,.06); }
+  .cap-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--laranja); min-width: 90px;
+    text-transform: uppercase;
+  }
+  .cap-title { font-size: 14px; font-weight: 600; color: var(--branco); }
+  .cap-tag {
+    margin-left: auto; flex-shrink: 0;
+    font-size: 9px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--laranja);
+    background: rgba(232,120,58,.12);
+    border: 1px solid rgba(232,120,58,.25);
+    padding: 4px 10px; border-radius: 4px;
+  }
+
+  /* ── QUOTE ───────────────────────────────────────────────────────── */
+  .quote-section {
+    text-align: center;
+    padding: 80px 48px;
+    position: relative; z-index: 1;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(22px, 3.5vw, 36px);
+    line-height: 1.5; color: var(--branco);
+    max-width: 800px; margin: 0 auto 24px;
+  }
+  .quote-text em { color: var(--laranja); font-style: normal; }
+  .quote-line {
+    width: 60px; height: 2px;
+    background: var(--laranja); margin: 0 auto 16px;
+  }
+  .quote-author { font-size: 12px; letter-spacing: 2px; color: var(--cinza); text-transform: uppercase; }
+
+  /* ── CTA FINAL ────────────────────────────────────────────────────── */
+  .cta-section {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 100px 48px 120px;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(232,120,58,.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section .section-title { margin-bottom: 16px; }
+  .cta-section .section-desc { margin: 0 auto 48px; text-align: center; }
+
+  .cta-box {
+    display: inline-flex; flex-direction: column; align-items: center;
+    background: var(--card-bg);
+    border: 1px solid rgba(232,120,58,.3);
+    border-radius: 16px;
+    padding: 48px 64px;
+    max-width: 520px; width: 100%;
+    position: relative; overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--laranja), var(--laranja2), var(--laranja));
+  }
+
+  .cta-price-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--cinza); margin-bottom: 8px;
+  }
+  .cta-price {
+    font-size: 52px; font-weight: 900; color: var(--branco);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .cta-price sup { font-size: 20px; color: var(--laranja); vertical-align: top; margin-top: 10px; }
+  .cta-price-desc { font-size: 12px; color: var(--cinza); margin-bottom: 32px; }
+
+  .btn-cta-final {
+    display: inline-flex; align-items: center; gap: 12px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--laranja), var(--laranja2));
+    color: #fff; padding: 20px 36px; border-radius: 8px;
+    font-size: 15px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(232,120,58,.4);
+    transition: transform .2s, box-shadow .2s;
+    margin-bottom: 20px;
+  }
+  .btn-cta-final:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(232,120,58,.5); }
+
+  .cta-guarantee {
+    font-size: 11px; color: var(--cinza); display: flex; align-items: center; gap: 6px;
+  }
+  .cta-guarantee::before { content: '🔒'; font-size: 14px; }
+
+  /* ── FOOTER ──────────────────────────────────────────────────────── */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--borda);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  footer p { font-size: 12px; color: var(--cinza); }
+  footer span { color: var(--laranja); }
+
+  /* ── ANIMAÇÕES ────────────────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-16px) rotate(2deg); }
+  }
+  @keyframes orbit {
+    0%   { transform: translateY(0) scale(1); opacity: .6; }
+    50%  { transform: translateY(-12px) scale(1.5); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: .6; }
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .7s, transform .7s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVO ───────────────────────────────────────────────────── */
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding: 120px 32px 80px; text-align: center; }
+    .hero-subtitle-text { margin: 24px auto 40px; }
+    .hero-btns { justify-content: center; }
+    .hero-visual { display: none; }
+    .stats { padding: 40px 24px; gap: 40px; }
+    nav { padding: 16px 24px; }
+    section { padding: 72px 24px; }
+    .cta-box { padding: 36px 28px; }
+    footer { justify-content: center; text-align: center; }
+    .cap-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Marlon Ribeiro</div>
+  <a href="#adquirir" class="nav-cta">Quero o Ebook →</a>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative;z-index:1;">
+  <div class="hero">
+    <div>
+      <div class="hero-label">Ebook Digital</div>
+      <h1 class="hero-title">
+        Pare de<br/>
+        <span>Adiar</span><br/>
+        Sua Vida
+      </h1>
+      <p class="hero-author">por <strong>Marlon Ribeiro</strong></p>
+      <p class="hero-subtitle-text">
+        Como silenciar a mente, tomar decisões com clareza e voltar a agir sem travar — sem fórmulas mágicas, sem promessas irreais.
+      </p>
+      <div class="hero-btns">
+        <a href="#adquirir" class="btn-primary">
+          Quero começar agora
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <div class="book-wrap">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="book">
+          <div class="book-circle"></div>
+          <div class="book-label">Ebook · Marlon Ribeiro</div>
+          <div class="book-title-line">PARE DE</div>
+          <div class="book-title-line orange">ADIAR</div>
+          <div class="book-title-line">SUA VIDA</div>
+          <div class="book-divider"></div>
+          <div class="book-sub">Como silenciar a mente, tomar decisões com clareza e voltar a agir sem travar</div>
+          <div class="book-author-tag">Marlon Ribeiro</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stat">
+    <div class="stat-num">10</div>
+    <div class="stat-label">Capítulos</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">44</div>
+    <div class="stat-label">Páginas</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4</div>
+    <div class="stat-label">Técnicas práticas</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Digital</div>
+  </div>
+</div>
+
+<!-- DOR -->
+<section>
+  <div class="section-label reveal">O problema</div>
+  <h2 class="section-title reveal">Você se identifica<br/>com <span>algum desses?</span></h2>
+  <p class="section-desc reveal">
+    Se você chegou até aqui, provavelmente já sente que sua vida está em pausa — não completamente errada, mas longe do que poderia ser.
+  </p>
+
+  <div class="pain-grid">
+    <div class="pain-card reveal">
+      <div class="pain-icon">🔁</div>
+      <p class="pain-text"><strong>Você fica analisando, mas nunca decide.</strong> Pensa demais, pondera todos os cenários e, no final, não age. Você só cansa.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">⏳</div>
+      <p class="pain-text"><strong>"Depois eu vejo isso"</strong> virou seu modo padrão. Dias viram semanas, semanas viram meses — e nada mudou.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">😰</div>
+      <p class="pain-text"><strong>O medo de errar te paralisa.</strong> Você espera ter certeza absoluta antes de se mover — e essa certeza nunca chega.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">🔋</div>
+      <p class="pain-text"><strong>Você se sente drenado</strong> por carregar decisões pendentes, pela sensação constante de "eu deveria estar fazendo mais".</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">🎯</div>
+      <p class="pain-text"><strong>Você espera motivação para começar.</strong> Mas ela nunca vem no momento certo — então você não começa.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">🪞</div>
+      <p class="pain-text"><strong>Você sente que sua vida está "quase acontecendo"</strong> — mas nunca completamente. Como se você assistisse de longe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section reveal">
+  <div class="quote-line"></div>
+  <p class="quote-text">
+    "Não é falta de tempo. Não é falta de oportunidade.<br/>
+    Na maioria das vezes… é <em>adiamento.</em>"
+  </p>
+  <p class="quote-author">— Marlon Ribeiro</p>
+</div>
+
+<!-- O QUE VOCÊ VAI APRENDER -->
+<div class="aprenda-section">
+<section>
+  <div class="section-label reveal">O que você vai aprender</div>
+  <h2 class="section-title reveal">Clareza. Decisão. <span>Ação.</span></h2>
+  <p class="section-desc reveal">Sem fórmulas mágicas. Sem promessas irreais. Apenas ferramentas simples que funcionam.</p>
+
+  <div class="aprenda-grid">
+    <div class="aprenda-item reveal">
+      <div class="aprenda-num">01</div>
+      <div class="aprenda-text">
+        <strong>Por que você continua adiando</strong>
+        Entender os mecanismos reais por trás do adiamento — medo de errar, de julgamento, zona de conforto.
+      </div>
+    </div>
+    <div class="aprenda-item reveal">
+      <div class="aprenda-num">02</div>
+      <div class="aprenda-text">
+        <strong>Decisão Imperfeita</strong>
+        Como agir mesmo sem certeza. Clareza vem depois da ação — não antes.
+      </div>
+    </div>
+    <div class="aprenda-item reveal">
+      <div class="aprenda-num">03</div>
+      <div class="aprenda-text">
+        <strong>Regra dos 5 Minutos</strong>
+        Como quebrar o bloqueio inicial e sair da inércia com o menor esforço possível.
+      </div>
+    </div>
+    <div class="aprenda-item reveal">
+      <div class="aprenda-num">04</div>
+      <div class="aprenda-text">
+        <strong>Corte de Possibilidades</strong>
+        Por que ter menos opções te faz decidir melhor e agir mais rápido.
+      </div>
+    </div>
+    <div class="aprenda-item reveal">
+      <div class="aprenda-num">05</div>
+      <div class="aprenda-text">
+        <strong>Ação Antes da Motivação</strong>
+        A motivação não é pré-requisito. É consequência. Aprenda a agir sem depender dela.
+      </div>
+    </div>
+    <div class="aprenda-item reveal">
+      <div class="aprenda-num">06</div>
+      <div class="aprenda-text">
+        <strong>O Novo Padrão Mental</strong>
+        Pensar o suficiente → Decidir → Agir → Ajustar. Um jeito novo de funcionar.
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- CAPÍTULOS -->
+<section>
+  <div class="section-label reveal">Conteúdo</div>
+  <h2 class="section-title reveal">O que tem <span>dentro</span></h2>
+  <p class="section-desc reveal">10 capítulos diretos ao ponto. Sem enrolação.</p>
+
+  <div class="cap-list reveal">
+    <div class="cap-item"><span class="cap-num">Introdução</span><span class="cap-title">Sua vida está em pausa?</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 1</span><span class="cap-title">O Problema Não é Pensar, é Pensar Demais</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 2</span><span class="cap-title">A Ilusão do "Depois Eu Vejo Isso"</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 3</span><span class="cap-title">As Áreas Onde Você Está Adiando Sua Vida</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 4</span><span class="cap-title">Por Que Você Continua Adiando</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 5</span><span class="cap-title">O Custo de Não Decidir</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 6</span><span class="cap-title">Técnica 1 — Decisão Imperfeita</span><span class="cap-tag">Técnica</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 7</span><span class="cap-title">Técnica 2 — A Regra dos 5 Minutos</span><span class="cap-tag">Técnica</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 8</span><span class="cap-title">Técnica 3 — Corte de Possibilidades</span><span class="cap-tag">Técnica</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 9</span><span class="cap-title">Técnica 4 — Ação Antes da Motivação</span><span class="cap-tag">Técnica</span></div>
+    <div class="cap-item"><span class="cap-num">Capítulo 10</span><span class="cap-title">O Novo Padrão Mental</span></div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-section" id="adquirir">
+  <div class="section-label reveal" style="justify-content:center;">Adquira agora</div>
+  <h2 class="section-title reveal">Chega de esperar<br/>o <span>momento certo.</span></h2>
+  <p class="section-desc reveal">
+    O momento certo é agora. E você já sabe disso.
+  </p>
+
+  <div class="cta-box reveal">
+    <p class="cta-price-label">Acesso imediato</p>
+    <div class="cta-price"><sup>R$</sup>27</div>
+    <p class="cta-price-desc">Pagamento único · Download em PDF</p>
+    <a href="SEU_LINK_HOTMART_OU_KIWIFY_AQUI" class="btn-cta-final">
+      Quero meu ebook agora →
+    </a>
+    <p class="cta-guarantee">Compra segura e entrega imediata</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Marlon Ribeiro</span>. Todos os direitos reservados.</p>
+  <p>Pare de Adiar Sua Vida — Ebook Digital</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.padding =
+      window.scrollY > 60 ? '12px 48px' : '20px 48px';
+  });
+</script>
+</body>
+</html>
